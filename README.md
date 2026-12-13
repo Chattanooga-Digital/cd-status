@@ -37,3 +37,7 @@ It honours the visitor's light/dark preference and has a manual toggle that pers
 
 Every status claim should be checked against the running systems before it goes in. An inaccurate
 status board is worse than none — it converts "we don't know" into false confidence.
+
+## Accessibility
+
+The page has to pass WCAG 2.2 level AA in both colour schemes. `bash a11y/run.sh` scans `index.html` with axe-core in Docker (desktop and phone width, light and dark, and no sideways scroll on a phone), and the Accessibility check on every pull request runs the same thing. `bash a11y/run.sh live` scans the published page. When you add a colour, check it against every background it sits on, in both schemes.

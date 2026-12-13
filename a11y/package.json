@@ -1,0 +1,10 @@
+{
+  "name": "coop-a11y-scan",
+  "private": true,
+  "type": "module",
+  "description": "Accessibility scan (axe-core, WCAG 2.2 AA) for the co-op pages. Run with make check-a11y.",
+  "dependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "playwright": "1.55.0"
+  }
+}

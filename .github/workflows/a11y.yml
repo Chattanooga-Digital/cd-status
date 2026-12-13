@@ -1,0 +1,29 @@
+# Accessibility gate: the status page must pass WCAG 2.2 level AA (axe-core) in light and dark
+# colour scheme, at desktop and phone width, with no sideways scroll on a phone. Nothing here
+# deploys anything; GitHub Pages publishes from main on its own.
+
+name: Accessibility
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: a11y-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    name: axe-core, WCAG 2.2 AA
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: scan index.html
+        run: bash a11y/run.sh
